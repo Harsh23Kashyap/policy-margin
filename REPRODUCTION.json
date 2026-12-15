@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "first_and_fresh_outputs": [
+    {
+      "file": "training.json",
+      "sha256": "5615fb42b0fa498ef980949d319a36389c63e77be224866ad21848782f044b35",
+      "byte_equal": true
+    },
+    {
+      "file": "cases.json",
+      "sha256": "d3a2dba74c8d97156c4d2902091c5a3a11f4750ad10f0505ac657a0bbbe6e335",
+      "byte_equal": true
+    },
+    {
+      "file": "summary.json",
+      "sha256": "5c7be2337815838c1a228fd210d93e6ff80fc2e2154e58efff4f55792eeee2ee",
+      "byte_equal": true
+    },
+    {
+      "file": "terminal.json",
+      "sha256": "49402fa94af2989096093c45efbf39233922507c3a0400fc46b54a510bd24c1f",
+      "byte_equal": true
+    },
+    {
+      "file": "independent-validation.json",
+      "sha256": "27adaaf5f645261ab1a0240832bcd535b13b7274ded56aa21430efe0a2dd3a0b",
+      "byte_equal": true
+    }
+  ],
+  "original_scientific_files_unchanged": true,
+  "scope": "started.json differs by provenance head; full scientific outputs and checker report equal. Both executions use same pinned NumPy and authored model; not external validation."
+}

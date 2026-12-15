@@ -1,0 +1,56 @@
+name: Reproduce policy guard study and publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: python verify_release.py
+      - run: python verify_projection.py
+      - run: node check_app_math.mjs
+      - run: python run_study.py ci-fresh
+      - run: python check_study.py ci-fresh
+      - run: python compare_fresh.py ci-fresh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: policy-guard-reproduction-${{ github.run_attempt }}
+          path: |
+            ci-fresh/comparison.json
+            ci-fresh/independent-validation.json
+            ci-fresh/summary.json
+            ci-fresh/terminal.json
+            ci-fresh/FIRST_FAILURE.txt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: site
+  deploy:
+    needs: verify
+    runs-on: ubuntu-22.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

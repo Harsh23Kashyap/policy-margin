@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "cases": 1200,
+  "all_nonoracle_policy_choices": 4800,
+  "policy_count_reconstructions": 9192,
+  "scope": "Pure browser arithmetic. Normal critical values are supplied by Python statistics, not independently approximated here. No rendered or hosted audit."
+}

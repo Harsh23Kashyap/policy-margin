@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "question": "When choosing among learned two-outcome policies, how do pointwise and simultaneous organic-retention guards trade false passes against sponsorship gain?",
+  "source": "https://omidraf.github.io/data/MOP.pdf",
+  "source_boundary": "Independent authored repeated-randomization diagnostic motivated by main-text Eq5/heldout policy evaluation; no source field-data replication, appendix proofs or visual figure reading claimed.",
+  "outcomes": [
+    "sponsored Bernoulli event",
+    "organic Bernoulli event"
+  ],
+  "segments": 8,
+  "segment_probabilities": [
+    0.125,
+    0.125,
+    0.125,
+    0.125,
+    0.125,
+    0.125,
+    0.125,
+    0.125
+  ],
+  "control_sponsored": [
+    0.2,
+    0.22,
+    0.24,
+    0.26,
+    0.28,
+    0.3,
+    0.32,
+    0.34
+  ],
+  "control_organic": [
+    0.7,
+    0.68,
+    0.66,
+    0.64,
+    0.62,
+    0.6,
+    0.58,
+    0.56
+  ],
+  "scenarios": [
+    {
+      "id": "favourable_heterogeneity",
+      "sponsored_effect": [
+        0.08,
+        0.1,
+        0.12,
+        0.14,
+        0.16,
+        0.18,
+        0.2,
+        0.22
+      ],
+      "organic_effect": [
+        -0.12,
+        -0.1,
+        -0.08,
+        -0.06,
+        -0.04,
+        -0.02,
+        0.01,
+        0.03
+      ]
+    },
+    {
+      "id": "conflicted_heterogeneity",
+      "sponsored_effect": [
+        0.08,
+        0.1,
+        0.12,
+        0.14,
+        0.16,
+        0.18,
+        0.2,
+        0.22
+      ],
+      "organic_effect": [
+        0.01,
+        -0.02,
+        -0.04,
+        -0.06,
+        -0.08,
+        -0.1,
+        -0.12,
+        -0.14
+      ]
+    },
+    {
+      "id": "near_floor",
+      "sponsored_effect": [
+        0.08,
+        0.1,
+        0.12,
+        0.14,
+        0.16,
+        0.18,
+        0.2,
+        0.22
+      ],
+      "organic_effect": [
+        -0.051,
+        -0.051,
+        -0.051,
+        -0.051,
+        -0.051,
+        -0.051,
+        -0.051,
+        -0.051
+      ]
+    },
+    {
+      "id": "no_sponsorship_gain",
+      "sponsored_effect": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "organic_effect": [
+        -0.02,
+        -0.03,
+        -0.04,
+        -0.05,
+        -0.06,
+        -0.08,
+        -0.1,
+        -0.12
+      ]
+    }
+  ],
+  "replicates_per_scenario": 100,
+  "rng": "NumPy PCG64 via default_rng(SeedSequence([20261216,scenario_index,replicate_index,split_id])); split0training,split1evaluation",
+  "train_n": 4096,
+  "evaluation_n": [
+    512,
+    4096,
+    32768
+  ],
+  "evaluation_sizes": "Nested prefixes within one independent evaluation stream; each size is its own family claim, not independence across sizes.",
+  "assignment_probability": 0.5,
+  "draw_order": "segment integer0..7; independent assignment uniforms; sponsored-event uniforms; organic-event uniforms. Outcomes conditionally independent given segment and assignment.",
+  "candidate_generation": "Train segment/arm empirical means for both outcomes. For every integer k0..500, treat iff k*tau_sponsored+(500-k)*tau_organic>=0, computed from exact integer mean-difference numerators. Empty segment-arm cell stops entire run with failure. Deduplicate eight-bit deterministic masks, add all-control mask0; record all501 weight mappings. No evaluation data used to generate candidates.",
+  "guard_floor_delta_organic": -0.05,
+  "alpha": 0.05,
+  "paired_ips_score": "D_j=2*pi(X)*(2*W-1)*Y_j relative to always-control; range[-2,2]; control score known zero.",
+  "methods": {
+    "plug_in": "organic sample mean >= floor",
+    "pointwise_normal": "organic mean - PhiInverse(.95)*SE >=floor",
+    "bonferroni_normal": "organic mean - PhiInverse(1-alpha/M)*SE >=floor, M=number nonzero unique masks",
+    "simultaneous_hoeffding": "organic mean - sqrt(8*log(M/alpha)/n) >=floor, M=max(1,number nonzero unique masks). Conditional on independent training, union-bound coverage at least1-alpha over this finite family under stated iid bounded model.",
+    "oracle": "Feasibility by true organic population mean and choice by true sponsorship gain, only within the same learned finite candidate family."
+  },
+  "standard_error": "Unbiased sample variance of paired IPS D divided by n, square root. Normal intervals are approximations, not finite-sample guarantees.",
+  "selection": "Among passing candidates maximize estimated sponsorship gain; ties choose lower true exposure (mask bit count), then smaller integer mask. Oracle maximizes true sponsorship gain with same ties. Always-control known feasible with both deltas zero.",
+  "true_values": "Exact eight-segment uniform average of authored effects over treated bits; no realized potential-outcome oracle or population-calibrated claim.",
+  "violation": "true organic delta < -0.05-1e-12",
+  "primary": "At n4096, macroaverage across four scenario-specific selected-policy violation rates: simultaneous_hoeffding minus pointwise_normal. Preserve per-scenario rates and paired outcomes.",
+  "interval": "5000 stratified paired replicate bootstraps, resample100 replicate indices independently within each scenario; seed20261217; percentile2.5/97.5 using NumPy quantile. Descriptive authored-DGP interval; not source population inference.",
+  "secondary": [
+    "all evaluation sizes and methods: any-invalid-policy passes, selected violation, all-control choice, true sponsorship gain, true organic change",
+    "same-family oracle sponsorship gap, signed when selected policy violates floor",
+    "family-wide lowerbound coverage for each confidence method",
+    "candidate counts and501-to-distinct-policy collapse"
+  ],
+  "stop_rule": "One complete fixed grid, no outcome-dependent tuning or extra seeds. Save first failures and complete outputs. Do not inspect interim scientific outcomes. Full fresh run and independent reconstruction from stored counts before publication.",
+  "validation": "Independent checker does not import runner; regenerate raw observations with pinned RNG for all400 training/evaluation streams; reconstruct sufficient counts, exact candidate masks, metrics, decisions/means and primary bootstrap. Compare main estimator to direct per-observation formula on fixed32 hashselected cases.",
+  "application": "Show saved frontier with uncertainty guard, method/case/sample-size choices, source-bound evidence and ordinary mixture control/baseline; notes/export and conservative cannot certify state. No synthetic scores labelled as original advertising records.",
+  "claims_excluded": [
+    "new causal estimator or optimizer",
+    "reproduction of source CATEforest/XGBoost or field results",
+    "finite-sample validity of normal intervals",
+    "all-policy/randomized-frontier optimality",
+    "operational deployment safety or clinical claims",
+    "no-distribution-shift robustness"
+  ]
+}

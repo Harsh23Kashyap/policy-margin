@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "training_streams_and_exact_candidate_maps": 400,
+  "evaluation_cases": 1200,
+  "all_method_decisions": 6000,
+  "hash_selected_direct_observation_cases": 32,
+  "direct_outcome_calculations": 516,
+  "all_count_inputs_regenerated": true,
+  "primary_bootstrap_reconstructed": true,
+  "scope": "Independent implementation of same frozen authored model, not external experimental validation or paper field replication."
+}
