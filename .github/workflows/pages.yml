@@ -34,6 +34,9 @@ jobs:
         with:
           name: policy-guard-reproduction-${{ github.run_attempt }}
           path: |
+            ci-fresh/training.json
+            ci-fresh/cases.json
+            ci-fresh/started.json
             ci-fresh/comparison.json
             ci-fresh/independent-validation.json
             ci-fresh/summary.json
